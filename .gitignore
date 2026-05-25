@@ -1,0 +1,7 @@
+# Data
+data/
+dump.rdb
+appendonly.aof
+
+# Logs
+*.log

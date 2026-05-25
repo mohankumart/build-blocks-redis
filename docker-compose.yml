@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  redis:
+    build: .
+    container_name: coreemail-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+      - ./redis.conf:/usr/local/etc/redis/redis.conf
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - coreemail-network
+
+volumes:
+  redis-data:
+    driver: local
+
+networks:
+  coreemail-network:
+    driver: bridge
